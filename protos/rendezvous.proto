@@ -28,6 +28,7 @@ message PunchHoleRequest {
   bool force_relay = 8;
   int32 upnp_port = 9;
   bytes socket_addr_v6 = 10;
+  string connector_id = 11;  // 연결자 RustDesk ID (100% 정확한 로그용)
 }
 
 message ControlPermissions {
@@ -144,6 +145,7 @@ message RequestRelay {
   ConnType conn_type = 7;
   string token = 8;
   ControlPermissions control_permissions = 9;
+  string connector_id = 10;  // 연결자 RustDesk ID (100% 정확한 로그용)
 }
 
 message RelayResponse {
@@ -159,6 +161,11 @@ message RelayResponse {
   int32 feedback = 9;
   bytes socket_addr_v6 = 10;
   int32 upnp_port = 11;
+}
+
+message P2PConnectionEnd {
+  string connector_id = 1;
+  string target_id = 2;
 }
 
 message SoftwareUpdate { string url = 1; }
@@ -233,5 +240,6 @@ message RendezvousMessage {
     OnlineResponse online_response = 24;
     KeyExchange key_exchange = 25;
     HealthCheck hc = 26;
+    P2PConnectionEnd p2p_connection_end = 27;
   }
 }
